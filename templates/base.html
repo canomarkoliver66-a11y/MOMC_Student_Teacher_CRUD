@@ -12,7 +12,7 @@
 <aside class="sidebar">
   <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">M</span><span>MOMC <small>RECORDS PORTAL</small></span></a>
   <div class="nav-label">WORKSPACE</div>
-  <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>▦</span> Overview</a>
+  <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>▦</span> mark oliver Overview</a>
   <a class="nav-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'student_list' %}"><span>♙</span> Students</a>
   <a class="nav-link {% if 'teacher' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'teacher_list' %}"><span>♧</span> Teachers</a>
   <div class="sidebar-bottom"><div class="mini-avatar">M</div><div><b>Records Manager</b><small>Local workspace</small></div></div>
