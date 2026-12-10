@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Teachers | MOMC Records{% endblock %}{% block page_title %}Teachers{% endblock %}
 {% block content %}
-<div class="list-intro"><div><span class="eyebrow">DIRECTORY</span><h2>Teacher records</h2><p>Manage faculty profiles and department details.</p></div><a class="btn primary" href="{% url 'teacher_create' %}">＋ Add teacher</a></div>
+<div class="list-intro"><div><span class="eyebrow">DIRECTORY</span><h2>Teacher records</h2><p>Manage faculty profiles and department details.</p></div><a class="btn primary" href="{% url 'teacher_create' %}">＋ Add teacher magdagdag ng teacher</a></div>
 <form class="searchbar" method="get"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search by ID, name, email or department..."><button>Search</button>{% if q %}<a href="{% url 'teacher_list' %}">Clear</a>{% endif %}</form>
 <div class="panel table-panel"><div class="panel-head"><h3>All teachers <span class="count">{{ teachers|length }}</span></h3><span class="muted">Faculty directory</span></div><div class="table-wrap"><table><thead><tr><th>TEACHER</th><th>TEACHER ID</th><th>DEPARTMENT</th><th>SPECIALIZATION</th><th>EMAIL</th><th>ACTIONS</th></tr></thead><tbody>
 {% for t in teachers %}<tr><td><div class="person"><div class="avatar orange-bg">{{ t.name|first|upper }}</div><b>{{ t.name }}</b></div></td><td>{{ t.teacher_id }}</td><td>{{ t.department }}</td><td>{{ t.specialization|default:"—" }}</td><td>{{ t.email|default:"—" }}</td><td class="actions"><a href="{% url 'teacher_update' t.pk %}">Edit</a><a class="danger-link" href="{% url 'teacher_delete' t.pk %}">Delete</a></td></tr>{% empty %}<tr><td colspan="6" class="empty">No teacher records found. Add your first teacher.</td></tr>{% endfor %}
