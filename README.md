@@ -1,3 +1,11 @@
+git add .
+ git commit -m "adding my name"
+git push
+python  manage.py runserver
+
+
+
+
 # MOMC Student & Teacher CRUD
 
 A responsive Django CRUD application for student and teacher records.
