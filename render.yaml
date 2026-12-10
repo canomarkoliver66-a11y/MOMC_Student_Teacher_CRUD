@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: momc-student-teacher-crud
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: python manage.py migrate --noinput && gunicorn school_crud.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: DATABASE_URL
+        sync: false

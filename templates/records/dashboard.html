@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Overview | MOMC Records{% endblock %}
+{% block page_title %}Overview{% endblock %}
+{% block content %}
+<div class="welcome"><div><span class="eyebrow light">YOUR SCHOOL, ORGANIZED</span><h2>Good day. Let's get things<br>in order.</h2><p>Manage student and teacher records from one simple workspace.</p></div><div class="welcome-icon">✦</div></div>
+<div class="stats">
+  <div class="stat-card"><div class="stat-top"><span class="stat-icon purple">♙</span><span class="stat-tag">RECORDS</span></div><div class="stat-number">{{ student_count }}</div><div class="stat-name">Total students</div><a href="{% url 'student_list' %}">View students →</a></div>
+  <div class="stat-card"><div class="stat-top"><span class="stat-icon orange">♧</span><span class="stat-tag">RECORDS</span></div><div class="stat-number">{{ teacher_count }}</div><div class="stat-name">Total teachers</div><a href="{% url 'teacher_list' %}">View teachers →</a></div>
+  <div class="stat-card quick-card"><span class="stat-tag">QUICK ACTIONS</span><h3>What would you like to do?</h3><div class="quick-actions"><a href="{% url 'student_create' %}">＋ Add student</a><a href="{% url 'teacher_create' %}">＋ Add teacher</a></div></div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>Recently added</h2></div></div>
+<div class="two-col">
+<div class="panel"><div class="panel-head"><h3>Recent students</h3><a href="{% url 'student_list' %}">See all</a></div>
+{% for s in recent_students %}<div class="recent-row"><div class="avatar purple-bg">{{ s.first_name|first|upper }}</div><div class="recent-info"><b>{{ s.first_name }} {{ s.last_name }}</b><small>{{ s.student_id }} · {{ s.course }}</small></div><span class="pill">{{ s.year_level|default:"Student" }}</span></div>{% empty %}<p class="empty">No student records yet.</p>{% endfor %}</div>
+<div class="panel"><div class="panel-head"><h3>Recent teachers</h3><a href="{% url 'teacher_list' %}">See all</a></div>
+{% for t in recent_teachers %}<div class="recent-row"><div class="avatar orange-bg">{{ t.name|first|upper }}</div><div class="recent-info"><b>{{ t.name }}</b><small>{{ t.teacher_id }} · {{ t.department }}</small></div><span class="pill">Teacher</span></div>{% empty %}<p class="empty">No teacher records yet.</p>{% endfor %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}MOMC Records{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">M</span><span>MOMC <small>RECORDS PORTAL</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>▦</span> Overview</a>
+  <a class="nav-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'student_list' %}"><span>♙</span> Students</a>
+  <a class="nav-link {% if 'teacher' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'teacher_list' %}"><span>♧</span> Teachers</a>
+  <div class="sidebar-bottom"><div class="mini-avatar">M</div><div><b>Records Manager</b><small>Local workspace</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">SCHOOL MANAGEMENT</span><h1>{% block page_title %}Overview{% endblock %}</h1></div><div class="top-right"><span class="status-dot"></span> System ready</div></header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
+<section class="content">{% block content %}{% endblock %}</section>
+<footer>© {% now "Y" %} MOMC School Records <span>Student & Teacher Management</span></footer>
+</main></div>
+</body></html>
