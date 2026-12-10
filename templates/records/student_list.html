@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Students | MOMC Records{% endblock %}{% block page_title %}Students{% endblock %}
+{% block content %}
+<div class="list-intro"><div><span class="eyebrow">DIRECTORY</span><h2>Student records</h2><p>Keep student information accurate and up to date.</p></div><a class="btn primary" href="{% url 'student_create' %}">＋ Add student</a></div>
+<form class="searchbar" method="get"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search by ID, name, email or course..."><button>Search</button>{% if q %}<a href="{% url 'student_list' %}">Clear</a>{% endif %}</form>
+<div class="panel table-panel"><div class="panel-head"><h3>All students <span class="count">{{ students|length }}</span></h3><span class="muted">Student directory</span></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>YEAR LEVEL</th><th>EMAIL</th><th>ACTIONS</th></tr></thead><tbody>
+{% for s in students %}<tr><td><div class="person"><div class="avatar purple-bg">{{ s.first_name|first|upper }}</div><b>{{ s.first_name }} {{ s.last_name }}</b></div></td><td>{{ s.student_id }}</td><td>{{ s.course }}</td><td><span class="pill">{{ s.year_level|default:"—" }}</span></td><td>{{ s.email|default:"—" }}</td><td class="actions"><a href="{% url 'student_update' s.pk %}">Edit</a><a class="danger-link" href="{% url 'student_delete' s.pk %}">Delete</a></td></tr>{% empty %}<tr><td colspan="6" class="empty">No student records found. Add your first student.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
