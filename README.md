@@ -1,5 +1,5 @@
 git add .
- git commit -m "add the magdagdag ng teacher"
+ git commit -m "add my name"
 git push
 python  manage.py runserver
 
